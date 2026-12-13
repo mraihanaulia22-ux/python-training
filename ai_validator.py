@@ -50,25 +50,7 @@ if __name__ == "__main__":
 
 
 
+   
 
 
 
-
-# Import yang dibutuhkan:
-# asyncio, time
-# from pydantic import BaseModel, Field, ValidationError
-# Skema Data (Pydantic):
-# Class PromptRequest(BaseModel):
-# user_id: str
-# query: str = Field(min_length=5) (wajib minimal 5 karakter)
-# temperature: float = Field(default=0.7, ge=0.0, le=1.0) (antara 0.0 s/d 1.0)
-# Class AIResponse(BaseModel):
-# user_id: str, answer: str, tokens_used: int
-# Fungsi Async Simulasi LLM:
-# Buat async def simulate_llm_call(req: PromptRequest) -> AIResponse:
-# Di dalamnya, jalankan await asyncio.sleep(2) (simulasi tunggu jaringan 2 detik ke Gemini API).
-# Return objek AIResponse berisi user_id=req.user_id, answer=f"Jawaban AI untuk: {req.query}", dan tokens_used=len(req.query) * 2.
-# Fungsi async def main(): untuk Pengujian:
-# Tes Validasi Gagal: Coba buat PromptRequest dengan data ngawur (misal query="hai", temperature=2.5) di dalam blok try ... except ValidationError as e: lalu print pesan error-nya.
-# Tes Async Concurrency: Buat 3 objek PromptRequest yang valid. Catat waktu mulai pakai start = time.perf_counter(), jalankan ketiganya bersamaan dengan await asyncio.gather(simulate_llm_call(req1), simulate_llm_call(req2), simulate_llm_call(req3)), lalu cetak total durasinya (time.perf_counter() - start).
-# Jalankan main() di paling bawah dengan asyncio.run(main()).
